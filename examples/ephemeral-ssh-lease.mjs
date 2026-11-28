@@ -29,6 +29,24 @@ export function generateEphemeralEd25519Keypair(comment = 'sau-ephemeral') {
   };
 }
 
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+
+export function validateApiBase(apiBase) {
+  let parsed;
+  try {
+    parsed = new URL(apiBase);
+  } catch {
+    throw new Error('apiBase must be a valid URL (e.g. https://serversareup.com).');
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    throw new Error('apiBase must not contain embedded credentials, query strings, or fragments.');
+  }
+  if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && LOOPBACK_HOSTS.has(parsed.hostname))) {
+    throw new Error('apiBase must use https:// (http:// is allowed only for local loopback).');
+  }
+  return parsed.toString().replace(/\/+$/, '');
+}
+
 export async function requestEphemeralSshLease({
   instanceId,
   apiToken,
@@ -39,7 +57,7 @@ export async function requestEphemeralSshLease({
   if (!instanceId || !apiToken) {
     throw new Error('Both instanceId and apiToken are required.');
   }
-  const cleanBase = apiBase.endsWith('/') ? apiBase.slice(0, -1) : apiBase;
+  const cleanBase = validateApiBase(apiBase);
   const res = await fetch(
     `${cleanBase}/api/v1/instances/${encodeURIComponent(instanceId)}/ssh-leases`,
     {
@@ -53,6 +71,7 @@ export async function requestEphemeralSshLease({
         publicKey: publicKeyLine,
         leaseSeconds: Math.max(60, Math.min(3600, Math.round(leaseSeconds))),
       }),
+      signal: AbortSignal.timeout(15_000),
     },
   );
   const body = await res.json();
@@ -82,5 +101,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   if (lease.knownHosts) {
     await fs.writeFile(knownHostsPath, `${lease.knownHosts}\n`, { mode: 0o600 });
   }
-  console.log(JSON.stringify({ lease, knownHostsPath }, null, 2));
+  console.log(JSON.stringify({
+    lease,
+    knownHostsPath,
+    recommendedSshFlags: `ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${knownHostsPath}`,
+  }, null, 2));
 }

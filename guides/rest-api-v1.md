@@ -20,7 +20,7 @@
 | `instances:exec` | Non-interactive command execution (`60s` max) and ephemeral `60–3600s` SSH leases |
 | `instances:files:read` / `write` | UTF-8 guest file read/write (`5 MB` max) |
 | `ssh-keys:read` / `write` | Account SSH key registry |
-| `cloud:read` / `write` | Resource Manager groups/locks, Azure-hosted Cloud Storage, Multi-Model Cloud DB, Key Vault, SIEM |
+| `cloud:read` / `write` | Resource Manager groups/locks/blueprints/TF state, Azure-hosted Cloud Storage, Multi-Model Cloud DB, OCI Container Registry, Secrets & KMS, Cloud SIEM, Security Posture & Data Lineage |
 | `webhooks:write` | Manage HMAC-SHA256 webhook subscriptions |
 | `billing:read` / `write` | Orders and Virtual Datacenter capacity |
 

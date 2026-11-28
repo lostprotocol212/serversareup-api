@@ -3,7 +3,7 @@
 > Official machine-readable **OpenAPI 3.1 contract**, **Streamable HTTP MCP** quickstarts, **CLI recipes**, **Agent Skills**, and **Context7** documentation for [Servers Are Up](https://serversareup.com).
 
 [![Servers Are Up Status](https://serversareup.com/api/badges/status)](https://serversareup.com/status)
-[![MCP Ready — 129 Scoped Tools](https://serversareup.com/api/badges/mcp-ready)](https://serversareup.com/mcp)
+[![MCP Ready — 195 Tools](https://serversareup.com/api/badges/mcp-ready)](https://serversareup.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## What Is Inside
@@ -21,16 +21,17 @@
 ## Try Without Signing Up
 
 ```bash
-# Live API health + 2026 Open Cloud VPS Pricing Benchmark (CC-BY-4.0)
+# Live API health + token-saving ?format=toon catalog + 2026 Open Cloud VPS Pricing Benchmark (CC-BY-4.0)
 curl -sS https://serversareup.com/api/v1/version
+curl -sS "https://serversareup.com/api/v1/catalog?format=toon"
 curl -sS "https://serversareup.com/api/v1/recommend?workload=librechat&users=15"
 curl -sS https://serversareup.com/api/benchmarks/cloud-pricing
 ```
 
 ## Related Repositories & Links
 
-- **MCP Server (`@serversareup/mcp-server`):** [lostprotocol212/serversareup-mcp-server](https://github.com/lostprotocol212/serversareup-mcp-server) · Official MCP Registry: `com.serversareup/mcp`
+- **MCP Server (`@serversareup/mcp-server`):** [lostprotocol212/serversareup-mcp-server](https://github.com/lostprotocol212/serversareup-mcp-server) · Official MCP Registry: `com.serversareup/mcp` (supports `?format=toon` / `_format: "toon"` + `ops-cage` guardrails)
 - **Terminal CLI (`@serversareup/cli`):** [lostprotocol212/serversareup-cli](https://github.com/lostprotocol212/serversareup-cli)
 - **VPS & Game Benchmark (`vpsbench`):** [lostprotocol212/vpsbench](https://github.com/lostprotocol212/vpsbench)
-- **Active 5+ Player Game Server Communities:** Switch off paid hosts free at [https://serversareup.com/free-game-servers](https://serversareup.com/free-game-servers)
+- **Starter & Active Game Server Communities:** Granting 1 free server to approved starter communities (or multiple for larger active communities) at [https://serversareup.com/free-game-servers](https://serversareup.com/free-game-servers)
 - **New Paid Compute:** Use code `WELCOME20` (`20% off` first order) at [https://serversareup.com/pricing?promo=WELCOME20](https://serversareup.com/pricing?promo=WELCOME20)

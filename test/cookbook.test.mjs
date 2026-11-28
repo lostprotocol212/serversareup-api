@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generateEphemeralEd25519Keypair } from '../examples/ephemeral-ssh-lease.mjs';
+import { generateEphemeralEd25519Keypair, validateApiBase } from '../examples/ephemeral-ssh-lease.mjs';
 import { verifyWebhookSignature } from '../examples/verify-webhook-hmac.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,16 +23,20 @@ test('HMAC-SHA256 webhook verifier validates matching signatures and rejects tam
   const digest = crypto.createHmac('sha256', secret).update(payload, 'utf8').digest('hex');
 
   assert.equal(verifyWebhookSignature(payload, `sha256=${digest}`, secret), true);
-  assert.equal(verifyWebhookSignature(payload, digest, secret), true);
+  assert.equal(verifyWebhookSignature(Buffer.from(payload, 'utf8'), digest, secret), true);
   assert.equal(verifyWebhookSignature(`${payload} `, `sha256=${digest}`, secret), false);
   assert.equal(verifyWebhookSignature(payload, 'sha256=deadbeef', secret), false);
+  assert.throws(() => validateApiBase('http://remote.example.com'), /must use https:\/\//);
+  assert.equal(validateApiBase('https://serversareup.com/'), 'https://serversareup.com');
 });
 
 test('context7.json, OpenAPI spec, and docs contain valid JSON and zero internal secrets or drift', async () => {
   const ctx = JSON.parse(await fs.readFile(path.join(ROOT, 'context7.json'), 'utf8'));
   assert.ok(Array.isArray(ctx.folders) && ctx.folders.includes('guides'));
 
-  const specPath = path.join(ROOT, 'openapi', 'openapi.v1.json');
+  const exportedSpecPath = path.join(ROOT, 'openapi', 'openapi.v1.json');
+  const monorepoSpecPath = path.resolve(ROOT, '..', '..', 'public', 'openapi.v1.json');
+  const specPath = existsSync(exportedSpecPath) ? exportedSpecPath : monorepoSpecPath;
   const specRaw = await fs.readFile(specPath, 'utf8');
   const spec = JSON.parse(specRaw);
   assert.ok(spec.openapi && spec.paths);

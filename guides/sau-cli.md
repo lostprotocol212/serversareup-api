@@ -2,7 +2,9 @@
 
 > Canonical guide: [https://serversareup.com/docs/cli](https://serversareup.com/docs/cli) · Source repo: [lostprotocol212/serversareup-cli](https://github.com/lostprotocol212/serversareup-cli)
 
-## Installation (Node.js 20+)
+## Installation (Node.js 20+, `@serversareup/cli` v0.3.0)
+
+34 top-level Commander groups (`105` subcommands) locally, plus `175` unified Cloud Shell commands across `47` groups via `/api/v1/cli/exec`:
 
 ```bash
 npm install -g https://serversareup.com/downloads/serversareup-cli.tgz
@@ -25,6 +27,6 @@ sau instances power <instance-id> restart
 sau snapshots list <instance-id>
 sau group list -o table
 sau storage blobs-list -o table
-sau cosmosdb list -o table
-sau sentinel show -o table
+sau cloud-db list -o table
+sau siem show -o table
 ```

@@ -4,8 +4,10 @@
 
 ## Hosted Streamable HTTP Endpoints
 
-- Primary URL: `https://serversareup.com/api/mcp/v1`
+- Primary URL (195 tools: 6 public + 189 scoped): `https://serversareup.com/api/mcp/v1`
+- Per-Environment Scoped URL: `https://serversareup.com/api/mcp/v1/environments/{envId}`
 - Dedicated Subdomain: `https://mcp.serversareup.com`
+- Standalone Stdio Package (`@serversareup/mcp-server` v0.3.0): 49 local tools
 - Server Card (SEP-1649): `https://serversareup.com/.well-known/mcp/server-card.json`
 - A2A Agent Card: `https://serversareup.com/.well-known/agent-card.json`
 

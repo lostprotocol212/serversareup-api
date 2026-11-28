@@ -6,12 +6,14 @@ import crypto from 'node:crypto';
  */
 export function verifyWebhookSignature(rawBody, signatureHeader, webhookSecret) {
   if (!rawBody || !signatureHeader || !webhookSecret) return false;
-  const providedHex = String(signatureHeader).replace(/^sha256=/i, '').trim();
+  const sigStr = String(signatureHeader);
+  if (sigStr.length > 256) return false;
+  const providedHex = sigStr.replace(/^sha256=/i, '').trim();
   if (!/^[a-f0-9]{64}$/i.test(providedHex)) return false;
 
   const expectedHex = crypto
     .createHmac('sha256', webhookSecret)
-    .update(rawBody, 'utf8')
+    .update(rawBody)
     .digest('hex');
 
   return crypto.timingSafeEqual(

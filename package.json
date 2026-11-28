@@ -1,6 +1,6 @@
 {
   "name": "@serversareup/api-cookbook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Public OpenAPI 3.1 contract, REST API v1, MCP Server, and CLI reference cookbook with runnable zero-dependency Node.js, Python, and GitHub Actions examples for Servers Are Up.",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,7 @@
     "url": "https://github.com/lostprotocol212/serversareup-api/issues"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test"
   },
   "keywords": [
     "serversareup",
