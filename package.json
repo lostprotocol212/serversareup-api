@@ -1,8 +1,17 @@
 {
   "name": "@serversareup/api-cookbook",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Public OpenAPI 3.1 contract, REST API v1, MCP Server, and CLI reference cookbook with runnable zero-dependency Node.js, Python, and GitHub Actions examples for Servers Are Up.",
   "type": "module",
+  "main": "./examples/typescript-fetch-client.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./examples/typescript-fetch-client.mjs"
+    }
+  },
+  "sideEffects": false,
   "license": "MIT",
   "author": "Servers Are Up <support@serversareup.com>",
   "homepage": "https://serversareup.com/docs/api",

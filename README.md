@@ -6,6 +6,18 @@
 [![MCP Ready — 195 Tools](https://serversareup.com/api/badges/mcp-ready)](https://serversareup.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+## Architecture & Ephemeral Access Flow
+
+```mermaid
+sequenceDiagram
+  participant Client as App / CI / Agent
+  participant API as serversareup.com/api/v1
+  Client->>API: GET /catalog?format=toon (Zero Auth)
+  API-->>Client: Compact TOON catalog (-40% tokens)
+  Client->>API: POST /instances/{id}/ssh-leases (Bearer sau_...)
+  API-->>Client: Ephemeral Ed25519 cert + knownHosts (60-3600s)
+```
+
 ## What Is Inside
 
 | Directory / File | Contents | Canonical Source |

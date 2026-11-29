@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateEphemeralEd25519Keypair, validateApiBase } from '../examples/ephemeral-ssh-lease.mjs';
+import { createSauClient } from '../examples/typescript-fetch-client.mjs';
 import { verifyWebhookSignature } from '../examples/verify-webhook-hmac.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,4 +44,8 @@ test('context7.json, OpenAPI spec, and docs contain valid JSON and zero internal
 
   const readme = await fs.readFile(path.join(ROOT, 'README.md'), 'utf8');
   assert.doesNotMatch(`${readme}\n${specRaw}`, /\/api\/admin\/|\/api\/internal\/|\/api\/cron\/|\bNVMe\b|\bddos\b/i);
+
+  const client = createSauClient({ apiBase: 'https://serversareup.com' });
+  assert.equal(typeof client.getCatalog, 'function');
+  assert.throws(() => createSauClient({ apiBase: 'http://remote.example.com' }), /must use https:\/\//);
 });
